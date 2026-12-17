@@ -1,0 +1,114 @@
+{
+  "missions": [
+    {
+      "missionId": "tutorial_dungeon",
+      "displayName": "Rat Cellar",
+      "type": "Dungeon",
+      "recommendedLevel": 1,
+      "biome": "caves",
+      "minRooms": 3,
+      "maxRooms": 5,
+      "possibleRewards": ["sword_basic", "bow_basic", "staff_basic", "dagger_basic", "armor_leather"],
+      "enemyTypes": ["goblin", "skeleton"]
+    },
+    {
+      "missionId": "goblin_caves",
+      "displayName": "Goblin Caves",
+      "type": "Dungeon",
+      "recommendedLevel": 3,
+      "biome": "caves",
+      "minRooms": 5,
+      "maxRooms": 8,
+      "possibleRewards": ["sword_steel", "bow_recurve", "armor_chain", "ring_basic"],
+      "enemyTypes": ["goblin", "wolf"]
+    },
+    {
+      "missionId": "bandit_hideout",
+      "displayName": "Bandit Hideout",
+      "type": "Dungeon",
+      "recommendedLevel": 5,
+      "biome": "ruins",
+      "minRooms": 6,
+      "maxRooms": 10,
+      "possibleRewards": ["sword_steel", "dagger_basic", "armor_chain", "ring_rare"],
+      "enemyTypes": ["bandit", "orc"]
+    },
+    {
+      "missionId": "necromancer_crypt",
+      "displayName": "Necromancer's Crypt",
+      "type": "Dungeon",
+      "recommendedLevel": 10,
+      "biome": "ruins",
+      "minRooms": 8,
+      "maxRooms": 12,
+      "possibleRewards": ["staff_basic", "sword_legendary", "armor_plate", "ring_rare"],
+      "enemyTypes": ["skeleton", "necromancer"]
+    },
+    {
+      "missionId": "troll_den",
+      "displayName": "Troll Den",
+      "type": "Dungeon",
+      "recommendedLevel": 15,
+      "biome": "caves",
+      "minRooms": 5,
+      "maxRooms": 8,
+      "possibleRewards": ["sword_legendary", "armor_plate", "ring_rare"],
+      "enemyTypes": ["troll", "goblin"]
+    },
+    {
+      "missionId": "whispering_forest",
+      "displayName": "Whispering Forest",
+      "type": "OpenWorld",
+      "recommendedLevel": 2,
+      "biome": "forest",
+      "minRooms": 0,
+      "maxRooms": 0,
+      "possibleRewards": ["bow_basic", "staff_basic", "armor_leather", "amulet_basic"],
+      "enemyTypes": ["wolf", "goblin", "spider"]
+    },
+    {
+      "missionId": "misty_swamp",
+      "displayName": "Misty Swamp",
+      "type": "OpenWorld",
+      "recommendedLevel": 7,
+      "biome": "swamp",
+      "minRooms": 0,
+      "maxRooms": 0,
+      "possibleRewards": ["dagger_basic", "staff_basic", "armor_chain", "ring_basic"],
+      "enemyTypes": ["spider", "spirit", "necromancer"]
+    },
+    {
+      "missionId": "frost_peaks",
+      "displayName": "Frost Peaks",
+      "type": "OpenWorld",
+      "recommendedLevel": 12,
+      "biome": "mountains",
+      "minRooms": 0,
+      "maxRooms": 0,
+      "possibleRewards": ["sword_steel", "bow_recurve", "armor_plate", "ring_rare"],
+      "enemyTypes": ["golem", "wolf", "troll"]
+    },
+    {
+      "missionId": "ancient_ruins",
+      "displayName": "Ancient Ruins",
+      "type": "OpenWorld",
+      "recommendedLevel": 18,
+      "biome": "ruins",
+      "minRooms": 0,
+      "maxRooms": 0,
+      "possibleRewards": ["sword_legendary", "staff_basic", "armor_plate", "ring_rare"],
+      "enemyTypes": ["golem", "skeleton", "necromancer"]
+    },
+    {
+      "missionId": "dragon_lair",
+      "displayName": "Dragon's Lair",
+      "type": "Dungeon",
+      "recommendedLevel": 25,
+      "biome": "volcano",
+      "minRooms": 10,
+      "maxRooms": 15,
+      "possibleRewards": ["sword_legendary", "dragon_armor", "dragon_sword"],
+      "enemyTypes": ["drake", "golem", "boss"]
+    }
+  ]
+}

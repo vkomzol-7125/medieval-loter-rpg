@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
@@ -27,7 +28,16 @@ public class PlayerController : MonoBehaviour
     public InstancedItem equippedAccessory;
 
     private Vector2 moveInput;
+    private Vector2 aimInput;
     private Camera mainCam;
+    private PlayerInput playerInput;
+    private InputAction moveAction;
+    private InputAction aimAction;
+    private InputAction ability1Action;
+    private InputAction ability2Action;
+    private InputAction ability3Action;
+    private InputAction interactAction;
+    private InputAction dodgeAction;
 
     private void Awake()
     {
@@ -36,6 +46,17 @@ public class PlayerController : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         abilitySystem = GetComponent<AbilitySystem>();
         mainCam = Camera.main;
+
+        playerInput = GetComponent<PlayerInput>();
+        if (playerInput == null) playerInput = gameObject.AddComponent<PlayerInput>();
+
+        moveAction = playerInput.actions["Move"];
+        aimAction = playerInput.actions["Aim"];
+        ability1Action = playerInput.actions["Ability1"];
+        ability2Action = playerInput.actions["Ability2"];
+        ability3Action = playerInput.actions["Ability3"];
+        interactAction = playerInput.actions["Interact"];
+        dodgeAction = playerInput.actions["Dodge"];
 
         LoadClass(currentClassId);
         RecalculateStats();
@@ -55,9 +76,8 @@ public class PlayerController : MonoBehaviour
 
     private void HandleInput()
     {
-        moveInput.x = Input.GetAxisRaw("Horizontal");
-        moveInput.y = Input.GetAxisRaw("Vertical");
-        moveInput = moveInput.normalized;
+        moveInput = moveAction.ReadValue<Vector2>();
+        if (moveInput.magnitude > 1) moveInput.Normalize();
 
         if (animator != null)
         {
@@ -66,9 +86,9 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("IsMoving", moveInput.magnitude > 0.1f);
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha1)) abilitySystem.TryUseAbility(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) abilitySystem.TryUseAbility(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) abilitySystem.TryUseAbility(2);
+        if (ability1Action.WasPressedThisFrame()) abilitySystem.TryUseAbility(0);
+        if (ability2Action.WasPressedThisFrame()) abilitySystem.TryUseAbility(1);
+        if (ability3Action.WasPressedThisFrame()) abilitySystem.TryUseAbility(2);
     }
 
     private void Move()
@@ -78,9 +98,9 @@ public class PlayerController : MonoBehaviour
 
     private void HandleWeaponAim()
     {
-        if (weaponPivot == null || mainCam == null) return;
-        Vector3 mousePos = mainCam.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 aimDir = (mousePos - weaponPivot.position).normalized;
+        if (weaponPivot == null) return;
+
+        Vector2 aimDir = GetAimDirection();
         float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
         weaponPivot.rotation = Quaternion.Euler(0, 0, angle);
 
@@ -267,13 +287,33 @@ public class PlayerController : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player died");
+        SaveSystem.Instance?.SaveGame();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("HubScene");
     }
 
     public Vector2 GetAimDirection()
     {
         if (mainCam == null) return Vector2.right;
+
+        if (aimAction != null)
+        {
+            Vector2 screenPos = aimAction.ReadValue<Vector2>();
+            Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
+            return (worldPos - transform.position).normalized;
+        }
+
         Vector3 mousePos = mainCam.ScreenToWorldPoint(Input.mousePosition);
         return (mousePos - transform.position).normalized;
+    }
+
+    private void OnEnable()
+    {
+        if (playerInput != null) playerInput.Enable();
+    }
+
+    private void OnDisable()
+    {
+        if (playerInput != null) playerInput.Disable();
     }
 }
 

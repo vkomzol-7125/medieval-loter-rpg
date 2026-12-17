@@ -1,0 +1,337 @@
+{
+    "name": "GameControls",
+    "controlSchemes": [
+        {
+            "name": "Keyboard&Mouse",
+            "bindingGroup": "KeyboardMouse",
+            "devices": [
+                {
+                    "devicePath": "<Keyboard>",
+                    "isOptional": false
+                },
+                {
+                    "devicePath": "<Mouse>",
+                    "isOptional": false
+                }
+            ]
+        },
+        {
+            "name": "Touch",
+            "bindingGroup": "Touch",
+            "devices": [
+                {
+                    "devicePath": "<Touchscreen>",
+                    "isOptional": false
+                }
+            ]
+        },
+        {
+            "name": "Gamepad",
+            "bindingGroup": "Gamepad",
+            "devices": [
+                {
+                    "devicePath": "<Gamepad>",
+                    "isOptional": false
+                }
+            ]
+        }
+    ],
+    "actionMaps": [
+        {
+            "name": "Player",
+            "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "11111111-2222-3333-4444-555555555555",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/wasd",
+                            "groups": "KeyboardMouse",
+                            "action": "Move",
+                            "isComposite": true,
+                            "isPartOfComposite": false
+                        },
+                        {
+                            "path": "<Keyboard>/leftArrow",
+                            "groups": "KeyboardMouse",
+                            "action": "Move",
+                            "isComposite": true,
+                            "isPartOfComposite": true,
+                            "compositeName": "left"
+                        },
+                        {
+                            "path": "<Keyboard>/rightArrow",
+                            "groups": "KeyboardMouse",
+                            "action": "Move",
+                            "isComposite": true,
+                            "isPartOfComposite": true,
+                            "compositeName": "right"
+                        },
+                        {
+                            "path": "<Keyboard>/upArrow",
+                            "groups": "KeyboardMouse",
+                            "action": "Move",
+                            "isComposite": true,
+                            "isPartOfComposite": true,
+                            "compositeName": "up"
+                        },
+                        {
+                            "path": "<Keyboard>/downArrow",
+                            "groups": "KeyboardMouse",
+                            "action": "Move",
+                            "isComposite": true,
+                            "isPartOfComposite": true,
+                            "compositeName": "down"
+                        },
+                        {
+                            "path": "<Gamepad>/leftStick",
+                            "groups": "Gamepad",
+                            "action": "Move"
+                        },
+                        {
+                            "path": "<Touchscreen>/touch*/press",
+                            "groups": "Touch",
+                            "action": "Move",
+                            "interactions": "MultiTap(tapCount=2)"
+                        }
+                    ]
+                },
+                {
+                    "name": "Aim",
+                    "type": "Value",
+                    "id": "22222222-3333-4444-5555-666666666666",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "bindings": [
+                        {
+                            "path": "<Mouse>/position",
+                            "groups": "KeyboardMouse",
+                            "action": "Aim",
+                            "processors": "Delta"
+                        },
+                        {
+                            "path": "<Gamepad>/rightStick",
+                            "groups": "Gamepad",
+                            "action": "Aim"
+                        },
+                        {
+                            "path": "<Touchscreen>/touch*/position",
+                            "groups": "Touch",
+                            "action": "Aim"
+                        }
+                    ]
+                },
+                {
+                    "name": "Ability1",
+                    "type": "Button",
+                    "id": "33333333-4444-5555-6666-777777777777",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/1",
+                            "groups": "KeyboardMouse",
+                            "action": "Ability1"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonSouth",
+                            "groups": "Gamepad",
+                            "action": "Ability1"
+                        },
+                        {
+                            "path": "<Touchscreen>/touch0",
+                            "groups": "Touch",
+                            "action": "Ability1",
+                            "interactions": "Tap"
+                        }
+                    ]
+                },
+                {
+                    "name": "Ability2",
+                    "type": "Button",
+                    "id": "44444444-5555-6666-7777-888888888888",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/2",
+                            "groups": "KeyboardMouse",
+                            "action": "Ability2"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonEast",
+                            "groups": "Gamepad",
+                            "action": "Ability2"
+                        },
+                        {
+                            "path": "<Touchscreen>/touch1",
+                            "groups": "Touch",
+                            "action": "Ability2",
+                            "interactions": "Tap"
+                        }
+                    ]
+                },
+                {
+                    "name": "Ability3",
+                    "type": "Button",
+                    "id": "55555555-6666-7777-8888-999999999999",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/3",
+                            "groups": "KeyboardMouse",
+                            "action": "Ability3"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonWest",
+                            "groups": "Gamepad",
+                            "action": "Ability3"
+                        },
+                        {
+                            "path": "<Touchscreen>/touch2",
+                            "groups": "Touch",
+                            "action": "Ability3",
+                            "interactions": "Tap"
+                        }
+                    ]
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "66666666-7777-8888-9999-000000000000",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/e",
+                            "groups": "KeyboardMouse",
+                            "action": "Interact"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonNorth",
+                            "groups": "Gamepad",
+                            "action": "Interact"
+                        }
+                    ]
+                },
+                {
+                    "name": "Dodge",
+                    "type": "Button",
+                    "id": "77777777-8888-9999-0000-111111111111",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/space",
+                            "groups": "KeyboardMouse",
+                            "action": "Dodge"
+                        },
+                        {
+                            "path": "<Gamepad>/leftShoulder",
+                            "groups": "Gamepad",
+                            "action": "Dodge"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "b2c3d4e5-f6a7-8901-bcde-f23456789012",
+            "actions": [
+                {
+                    "name": "Navigate",
+                    "type": "Value",
+                    "id": "88888888-9999-0000-1111-222222222222",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/arrowKeys",
+                            "groups": "KeyboardMouse",
+                            "action": "Navigate"
+                        },
+                        {
+                            "path": "<Gamepad>/dpad",
+                            "groups": "Gamepad",
+                            "action": "Navigate"
+                        }
+                    ]
+                },
+                {
+                    "name": "Submit",
+                    "type": "Button",
+                    "id": "99999999-0000-1111-2222-333333333333",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/enter",
+                            "groups": "KeyboardMouse",
+                            "action": "Submit"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonSouth",
+                            "groups": "Gamepad",
+                            "action": "Submit"
+                        }
+                    ]
+                },
+                {
+                    "name": "Cancel",
+                    "type": "Button",
+                    "id": "00000000-1111-2222-3333-444444444444",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/escape",
+                            "groups": "KeyboardMouse",
+                            "action": "Cancel"
+                        },
+                        {
+                            "path": "<Gamepad>/buttonEast",
+                            "groups": "Gamepad",
+                            "action": "Cancel"
+                        }
+                    ]
+                },
+                {
+                    "name": "TabNext",
+                    "type": "Button",
+                    "id": "11111111-2222-3333-4444-555555555555",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press",
+                    "bindings": [
+                        {
+                            "path": "<Keyboard>/tab",
+                            "groups": "KeyboardMouse",
+                            "action": "TabNext"
+                        },
+                        {
+                            "path": "<Gamepad>/rightShoulder",
+                            "groups": "Gamepad",
+                            "action": "TabNext"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

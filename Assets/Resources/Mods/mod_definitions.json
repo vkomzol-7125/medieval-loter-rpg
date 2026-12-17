@@ -210,6 +210,19 @@
       "socketType": "Weapon",
       "polarity": "Elemental",
       "upgradeCost": { "credits": 1000, "materials": { "fire_essence": 1, "ice_essence": 1, "poison_sac": 1 } }
+    },
+    {
+      "id": "legendary_mod",
+      "name": "Dragon's Wrath",
+      "description": "Massive damage increase with fire damage on hit.",
+      "effectType": "increase_damage",
+      "baseMagnitude": 0.5,
+      "magnitudePerRank": 0.1,
+      "maxRank": 10,
+      "rarity": "Legendary",
+      "socketType": "Weapon",
+      "polarity": "Offensive",
+      "upgradeCost": { "credits": 50000, "materials": { "dragon_scale": 5, "dragon_heart": 1, "refined_steel": 10 } }
     }
   ],
   "polarities": [
