@@ -1,0 +1,14 @@
+Unity/.gitignore template
+/Temp/
+/Assets/*/Library/
+/Assets/*/obj/
+/Assets/*/Binaries/
+/Assets/*/Settings/
+/ProjectSettings/
+*.csproj
+*.sln
+*.user
+*.sln
+*.suo
+*.tmp
+*.meta

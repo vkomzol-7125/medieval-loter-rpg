@@ -1,0 +1,68 @@
+{
+  "classes": [
+    {
+      "id": "warrior",
+      "displayName": "Warrior",
+      "description": "Heavy melee fighter with high armor and sustain.",
+      "baseStats": { "health": 120, "armor": 15, "damage": 12, "critChance": 0.05, "moveSpeed": 4.5 },
+      "activeAbilities": [
+        { "id": "shield_bash", "name": "Shield Bash", "cooldown": 6.0, "description": "Stun enemies in a cone ahead." },
+        { "id": "whirlwind", "name": "Whirlwind", "cooldown": 10.0, "description": "Spin, hitting all nearby enemies." },
+        { "id": "charge", "name": "Charge", "cooldown": 12.0, "description": "Dash forward, knocking back foes." }
+      ],
+      "passiveAbilities": [
+        { "id": "iron_skin", "name": "Iron Skin", "description": "+20% armor permanently." },
+        { "id": "berserker", "name": "Berserker", "description": "Deal +15% damage when below 50% HP." },
+        { "id": "veteran", "name": "Veteran", "description": "Gain +5 max HP per level." }
+      ]
+    },
+    {
+      "id": "ranger",
+      "displayName": "Ranger",
+      "description": "Ranged specialist with high mobility and crit.",
+      "baseStats": { "health": 90, "armor": 5, "damage": 10, "critChance": 0.15, "moveSpeed": 5.5 },
+      "activeAbilities": [
+        { "id": "multishot", "name": "Multishot", "cooldown": 8.0, "description": "Fire 3 arrows in a spread." },
+        { "id": "explosive_arrow", "name": "Explosive Arrow", "cooldown": 12.0, "description": "Arrow explodes on impact." },
+        { "id": "evasive_roll", "name": "Evasive Roll", "cooldown": 10.0, "description": "Quick dash with brief invulnerability." }
+      ],
+      "passiveAbilities": [
+        { "id": "hawk_eye", "name": "Hawk Eye", "description": "+25% projectile range." },
+        { "id": "critical_focus", "name": "Critical Focus", "description": "+10% crit chance, crits deal +50% damage." },
+        { "id": "wind_walker", "name": "Wind Walker", "description": "+15% move speed while not attacking." }
+      ]
+    },
+    {
+      "id": "cleric",
+      "displayName": "Cleric",
+      "description": "Support caster with heals, buffs, and holy damage.",
+      "baseStats": { "health": 100, "armor": 8, "damage": 8, "critChance": 0.08, "moveSpeed": 4.0 },
+      "activeAbilities": [
+        { "id": "heal", "name": "Heal", "cooldown": 8.0, "description": "Restore health to self and allies." },
+        { "id": "smite", "name": "Smite", "cooldown": 10.0, "description": "Holy damage in an area." },
+        { "id": "blessing", "name": "Blessing", "cooldown": 15.0, "description": "Buff allies' damage and armor for 10s." }
+      ],
+      "passiveAbilities": [
+        { "id": "divine_favor", "name": "Divine Favor", "description": "Healing effects increased by 30%." },
+        { "id": "holy_aura", "name": "Holy Aura", "description": "Nearby enemies take 5 holy DPS." },
+        { "id": "martyr", "name": "Martyr", "description": "On fatal hit, survive with 1 HP (60s CD)." }
+      ]
+    },
+    {
+      "id": "rogue",
+      "displayName": "Rogue",
+      "description": "High burst, stealth, and debuffs.",
+      "baseStats": { "health": 85, "armor": 3, "damage": 14, "critChance": 0.2, "moveSpeed": 6.0 },
+      "activeAbilities": [
+        { "id": "backstab", "name": "Backstab", "cooldown": 7.0, "description": "Massive damage from behind." },
+        { "id": "smoke_bomb", "name": "Smoke Bomb", "cooldown": 12.0, "description": "Create stealth cloud, break targeting." },
+        { "id": "poison_blade", "name": "Poison Blade", "cooldown": 10.0, "description": "Apply strong DoT to next attacks." }
+      ],
+      "passiveAbilities": [
+        { "id": "shadow_step", "name": "Shadow Step", "description": "First hit after stealth is guaranteed crit." },
+        { "id": "venom_mastery", "name": "Venom Mastery", "description": "Poison effects deal +50% damage." },
+        { "id": "opportunist", "name": "Opportunist", "description": "+20% damage vs stunned/slowed targets." }
+      ]
+    }
+  ]
+}
